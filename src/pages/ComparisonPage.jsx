@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { COMPARISON_ROWS, ORGANISM_MAP } from '../data';
 
 const FILTER_OPTIONS = [
-  { id: 'all', label: 'Todos os 5 organismos' },
+  { id: 'all', label: 'Todos os 6 organismos' },
   { id: 'freshwater', label: 'Água doce' },
   { id: 'marine', label: 'Marinhos' },
   { id: 'flagellated', label: 'Com locomoção flagelar vegetativa' },
@@ -25,16 +25,17 @@ export default function ComparisonPage({ onSelectOrganism }) {
         <div className="comparison-intro">
           <span className="mono-label section-kicker">Análise Morfológica Comparada</span>
           <h1 className="section-title">
-            Comparação dos cinco níveis de organização em algas verdes
+            Comparação dos seis níveis de organização em algas verdes
           </h1>
           <p className="section-desc">
             Compare organização celular, septação, tipo de cloroplasto, motilidade e escala entre{' '}
+            <span className="scientific-name">Chlorella</span>,{' '}
             <span className="scientific-name">Chlamydomonas</span>,{' '}
             <span className="scientific-name">Volvox</span>,{' '}
             <span className="scientific-name">Spirogyra</span>,{' '}
             <span className="scientific-name">Caulerpa</span> e{' '}
             <span className="scientific-name">Ulva</span>. Clique em qualquer gênero para abrir sua
-            ficha e visualizador no Atlas.
+            ficha, fotografias e modelo 3D no Atlas.
           </p>
         </div>
 
@@ -105,8 +106,8 @@ export default function ComparisonPage({ onSelectOrganism }) {
 
         <div className="section-header" style={{ marginBottom: '1.25rem' }}>
           <span className="mono-label section-kicker">Síntese Evolutiva</span>
-          <h2 className="section-title" style={{ fontSize: '1.45rem' }}>
-            Cinco estratégias distintas de plano corporal
+          <h2 className="section-title" style={{ fontSize: '1.55rem' }}>
+            Seis estratégias distintas de plano corporal
           </h2>
         </div>
 
@@ -126,6 +127,14 @@ export default function ComparisonPage({ onSelectOrganism }) {
               </button>
             </article>
           ))}
+        </div>
+
+        <div className="taxonomy-notice" role="note">
+          <strong>Nota taxonômica importante:</strong>{' '}
+          <span className="scientific-name">Spirogyra</span> é uma alga verde, mas pertence à
+          linhagem <span className="scientific-name">Streptophyta</span> (Charophyta), e não ao filo{' '}
+          <span className="scientific-name">Chlorophyta</span> em sentido estrito. Ela integra este
+          atlas como exemplo comparativo clássico de organização filamentosa entre as algas verdes.
         </div>
       </div>
     </div>

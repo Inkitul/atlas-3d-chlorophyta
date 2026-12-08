@@ -8,6 +8,22 @@ export const spirogyraData = {
   modelReady: true,
   accentColor: '#22c55e',
   tagline: 'Filamento cilíndrico não ramificado célebre por seus cloroplastos em fita dispostos em hélice perfeita.',
+  photos: [
+    {
+      url: 'https://commons.wikimedia.org/wiki/Special:FilePath/The%20freshwater%20alga%20Spirogyra.jpg',
+      alt: 'Filamentos verdes de Spirogyra',
+      caption: 'Aspecto dos filamentos de Spirogyra',
+      creditLabel: 'Wikimedia Commons',
+      creditUrl: 'https://commons.wikimedia.org/wiki/File:The_freshwater_alga_Spirogyra.jpg',
+    },
+    {
+      url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Spirogyra%20under%20the%20microscope.jpg',
+      alt: 'Spirogyra observada ao microscópio',
+      caption: 'Microscopia óptica dos filamentos',
+      creditLabel: 'Nbnidhi / Wikimedia Commons',
+      creditUrl: 'https://commons.wikimedia.org/wiki/File:Spirogyra_under_the_microscope.jpg',
+    },
+  ],
   cameraConfig: {
     initialPosition: [0, 0.55, 9.1],
     target: [0, 0, 0],

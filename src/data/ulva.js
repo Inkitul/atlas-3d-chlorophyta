@@ -8,6 +8,23 @@ export const ulvaData = {
   modelReady: true,
   accentColor: '#0d9488',
   tagline: 'Alga verde marinha laminar conhecida como alface-do-mar, formada por duas camadas celulares bem organizadas.',
+  photos: [
+    {
+      url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ulva%20lactuca.jpeg',
+      alt: 'Talo verde de Ulva lactuca',
+      caption: 'Aspecto macroscópico de Ulva lactuca',
+      creditLabel: 'Kristian Peters / Wikimedia Commons',
+      creditUrl: 'https://commons.wikimedia.org/wiki/File:Ulva_lactuca.jpeg',
+    },
+    {
+      url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ulva%20schematic%20representation.jpg',
+      alt: 'Prancha científica com cortes e organização do talo de Ulva',
+      caption: 'Prancha anatômica: organização e cortes do talo',
+      creditLabel: 'Wikimedia Commons',
+      creditUrl: 'https://commons.wikimedia.org/wiki/File:Ulva_schematic_representation.jpg',
+    },
+  ],
+  photoNote: 'A segunda imagem é uma prancha científica ilustrativa demonstrando os cortes e a organização celular do talo.',
   viewModes: [
     { id: 'external', label: 'Visualização Externa' },
     { id: 'crossSection', label: 'Corte Transversal (2 camadas)' },

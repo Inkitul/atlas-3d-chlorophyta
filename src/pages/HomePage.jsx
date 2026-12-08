@@ -1,7 +1,7 @@
 import { ArrowRight, BookOpen, Compass, GitCompareArrows, Layers, Microscope } from 'lucide-react';
 import { ORGANISMS } from '../data';
 
-export default function HomePage({ onExploreAtlas, onOpenComparison }) {
+export default function HomePage({ onExploreAtlas, onOpenComparison, onOpenQuiz }) {
   return (
     <div className="home-page">
       <section className="hero">
@@ -18,7 +18,8 @@ export default function HomePage({ onExploreAtlas, onOpenComparison }) {
 
             <p className="hero-lead">
               Explore a diversidade morfológica das algas verdes por meio de modelos tridimensionais
-              interativos e cientificamente fundamentados — da célula única flagelada de{' '}
+              interativos, fotografias microscópicas e atividade de fixação — de{' '}
+              <span className="scientific-name">Chlorella</span> e{' '}
               <span className="scientific-name">Chlamydomonas</span> aos talos laminares macroscópicos de{' '}
               <span className="scientific-name">Ulva</span>.
             </p>
@@ -40,13 +41,22 @@ export default function HomePage({ onExploreAtlas, onOpenComparison }) {
                 onClick={onOpenComparison}
               >
                 <GitCompareArrows size={17} />
-                <span>Comparar os 5 organismos</span>
+                <span>Comparar os 6 organismos</span>
+              </button>
+
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={onOpenQuiz}
+              >
+                <BookOpen size={17} />
+                <span>Atividade (Quiz)</span>
               </button>
             </div>
 
             <div className="hero-metrics">
               <div className="metric-card">
-                <div className="metric-value">5</div>
+                <div className="metric-value">6</div>
                 <div className="metric-label">Níveis de organização morfológica</div>
               </div>
               <div className="metric-card">

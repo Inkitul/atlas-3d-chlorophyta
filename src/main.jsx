@@ -5,6 +5,7 @@ import './styles/layout.css';
 import './styles/home.css';
 import './styles/atlas.css';
 import './styles/comparison.css';
+import './styles/quiz.css';
 import App from './App';
 
 createRoot(document.getElementById('root')).render(

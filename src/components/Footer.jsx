@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="footer-meta">
           <span>Modelagem 3D em Three.js &amp; React Three Fiber</span>
           <span>•</span>
-          <span>5 níveis de organização morfológica</span>
+          <span>6 níveis de organização morfológica</span>
         </div>
       </div>
     </footer>

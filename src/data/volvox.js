@@ -8,6 +8,22 @@ export const volvoxData = {
   modelReady: true,
   accentColor: '#14b8a6',
   tagline: 'Colônia esférica oca com centenas a milhares de células periféricas integradas e diferenciação germinativa.',
+  photos: [
+    {
+      url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Volvox%20asexual%20reproduction.jpg',
+      alt: 'Colônia de Volvox com colônias-filhas',
+      caption: 'Colônia de Volvox e colônias-filhas',
+      creditLabel: 'Wikimedia Commons',
+      creditUrl: 'https://commons.wikimedia.org/wiki/File:Volvox_asexual_reproduction.jpg',
+    },
+    {
+      url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Microscopic%20Picture%20of%20Volvox%20w.m.%20Algae.jpg',
+      alt: 'Volvox observado ao microscópio',
+      caption: 'Microscopia de Volvox',
+      creditLabel: 'Wikimedia Commons',
+      creditUrl: 'https://commons.wikimedia.org/wiki/File:Microscopic_Picture_of_Volvox_w.m._Algae.jpg',
+    },
+  ],
   cameraConfig: {
     initialPosition: [0, 0.35, 6.8],
     target: [0, 0, 0],

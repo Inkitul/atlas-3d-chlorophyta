@@ -8,6 +8,17 @@ export const caulerpaData = {
   modelReady: true,
   accentColor: '#059669',
   tagline: 'Alga marinha macroscópica composta por uma única célula gigante multinucleada, sem septos internos.',
+  photos: [
+    {
+      url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Caulerpa.jpg',
+      alt: 'Caulerpa em seu ambiente marinho',
+      caption: 'Aspecto macroscópico de Caulerpa em ambiente marinho',
+      creditLabel: 'pinay06 / Wikimedia Commons',
+      creditUrl: 'https://commons.wikimedia.org/wiki/File:Caulerpa.jpg',
+    },
+  ],
+  photoCollectionUrl: 'https://commons.wikimedia.org/wiki/Category:Caulerpa',
+  photoNote: 'A área microscópica não recebeu imagem de outra espécie para preservar o rigor taxonômico; utilize o botão "Interior Cenocítico" no modelo 3D acima ou consulte a coleção científica no Wikimedia Commons.',
   cameraConfig: {
     initialPosition: [0.1, 0.7, 9.2],
     target: [0, 0.2, 0],

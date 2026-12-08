@@ -1,10 +1,11 @@
-import { Compass, GitCompareArrows, Home, Microscope } from 'lucide-react';
+import { ClipboardCheck, Compass, GitCompareArrows, Home, Microscope } from 'lucide-react';
 
 export default function Navbar({ activePage, onNavigate }) {
   const navItems = [
     { id: 'home', label: 'Início', icon: Home },
     { id: 'atlas', label: 'Atlas 3D', icon: Compass },
     { id: 'comparison', label: 'Comparação', icon: GitCompareArrows },
+    { id: 'quiz', label: 'Atividade', icon: ClipboardCheck },
   ];
 
   return (

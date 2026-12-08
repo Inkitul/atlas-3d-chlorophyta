@@ -8,6 +8,23 @@ export const chlamydomonasData = {
   modelReady: true,
   accentColor: '#10b981',
   tagline: 'Alga verde unicelular biflagelada, organismo-modelo fundamental na biologia celular e fotossíntese.',
+  photos: [
+    {
+      url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Chlamydomonas.jpg',
+      alt: 'Fotomicrografia de Chlamydomonas',
+      caption: 'Fotomicrografia de células de Chlamydomonas',
+      creditLabel: 'Jon Houseman / Wikimedia Commons',
+      creditUrl: 'https://commons.wikimedia.org/wiki/File:Chlamydomonas.jpg',
+    },
+    {
+      url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Chlamydomonas2-1.jpg',
+      alt: 'Chlamydomonas observada por microscopia eletrônica',
+      caption: 'Microscopia eletrônica de varredura',
+      creditLabel: 'Dartmouth Electron Microscope Facility',
+      creditUrl: 'https://commons.wikimedia.org/wiki/File:Chlamydomonas2-1.jpg',
+    },
+  ],
+  photoNote: 'Por se tratar de um organismo unicelular microscópico (~10 µm), as imagens disponíveis são micrografias.',
   cameraConfig: {
     initialPosition: [0, 0.55, 6.5],
     target: [0, 0.42, 0],

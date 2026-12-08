@@ -4,6 +4,7 @@ import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
 import AtlasPage from './pages/AtlasPage';
 import ComparisonPage from './pages/ComparisonPage';
+import QuizPage from './pages/QuizPage';
 
 export default function App() {
   const [activePage, setActivePage] = useState('home');
@@ -29,6 +30,7 @@ export default function App() {
           <HomePage
             onExploreAtlas={handleExploreOrganism}
             onOpenComparison={() => handleNavigate('comparison')}
+            onOpenQuiz={() => handleNavigate('quiz')}
           />
         )}
 
@@ -42,6 +44,8 @@ export default function App() {
         {activePage === 'comparison' && (
           <ComparisonPage onSelectOrganism={handleExploreOrganism} />
         )}
+
+        {activePage === 'quiz' && <QuizPage />}
       </main>
 
       <Footer />

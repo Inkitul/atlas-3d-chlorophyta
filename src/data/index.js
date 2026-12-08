@@ -1,3 +1,4 @@
+import { chlorellaData } from './chlorella';
 import { chlamydomonasData } from './chlamydomonas';
 import { volvoxData } from './volvox';
 import { spirogyraData } from './spirogyra';
@@ -5,6 +6,7 @@ import { caulerpaData } from './caulerpa';
 import { ulvaData } from './ulva';
 
 export const ORGANISMS = [
+  chlorellaData,
   chlamydomonasData,
   volvoxData,
   spirogyraData,
@@ -18,9 +20,21 @@ export const ORGANISM_MAP = Object.fromEntries(
 
 export const COMPARISON_ROWS = [
   {
+    id: 'chlorella',
+    name: 'Chlorella',
+    organization: 'Unicelular imóvel',
+    cellCount: '1 célula esférica isolada',
+    motility: 'Imóvel (sem flagelos)',
+    chloroplast: 'Único, parietal em formato de taça com pirenoide',
+    septation: 'Não se aplica (célula única)',
+    scale: 'Microscópica (2–10 µm)',
+    habitat: 'Água doce, solos úmidos e simbioses',
+    evolutionaryNote: 'Organização unicelular coccóide sem estruturas locomotoras.',
+  },
+  {
     id: 'chlamydomonas',
     name: 'Chlamydomonas',
-    organization: 'Unicelular',
+    organization: 'Unicelular móvel',
     cellCount: '1 célula independente',
     motility: 'Móvel (2 flagelos anteriores isocontes)',
     chloroplast: 'Único, em formato de taça com pirenoide basal',
@@ -76,5 +90,40 @@ export const COMPARISON_ROWS = [
     scale: 'Macroscópica (10–40 cm)',
     habitat: 'Marinha entremarés e estuarina',
     evolutionaryNote: 'Talo parenquimatoso laminar com alternância isomórfica.',
+  },
+];
+
+export const GLOSSARY_TERMS = [
+  {
+    term: 'Unicelular',
+    definition: 'Organismo constituído por uma única célula capaz de realizar todas as funções vitais (pode ser imóvel, como Chlorella, ou móvel, como Chlamydomonas).',
+  },
+  {
+    term: 'Flagelo',
+    definition: 'Estrutura filamentosa formada por microtúbulos (arranjo 9+2) que impulsiona a movimentação celular em meio aquático.',
+  },
+  {
+    term: 'Colonial',
+    definition: 'Organização em que várias células vivem associadas em uma matriz extracelular, podendo apresentar coordenação e divisão de trabalho (como em Volvox).',
+  },
+  {
+    term: 'Filamento',
+    definition: 'Conjunto linear de células dispostas extremidade a extremidade, separadas por paredes transversais (septos), como em Spirogyra.',
+  },
+  {
+    term: 'Cenocítico (Sifonal)',
+    definition: 'Organização com citoplasma contínuo e múltiplos núcleos, sem septos celulares transversais separando as regiões vegetativas (como em Caulerpa).',
+  },
+  {
+    term: 'Parenquimatoso',
+    definition: 'Talo multicelular originado por divisões em múltiplos planos, formando lâminas ou estruturas compactas (como a bicamada celular de Ulva).',
+  },
+  {
+    term: 'Talo',
+    definition: 'Corpo vegetativo das algas que não apresenta diferenciação em raiz, caule e folhas verdadeiros com tecidos vasculares.',
+  },
+  {
+    term: 'Cloroplasto',
+    definition: 'Organela fotossintetizante portadora de clorofilas a e b nas algas verdes, com morfologias variadas (taça, espiral ou placa parietal).',
   },
 ];
