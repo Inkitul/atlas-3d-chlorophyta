@@ -1,0 +1,329 @@
+.home-page {
+  padding-bottom: 3rem;
+}
+
+/* Hero em lâmina azul-ardósia aquarelada (inspirada nas capas clássicas da referência) */
+.hero {
+  padding: 3.75rem 0 3.75rem;
+  background-color: var(--slate-mid);
+  background-image:
+    radial-gradient(ellipse 65% 85% at 14% 20%, rgba(124, 152, 168, 0.42), transparent 65%),
+    radial-gradient(ellipse 55% 70% at 86% 80%, rgba(36, 56, 68, 0.55), transparent 68%),
+    radial-gradient(ellipse 45% 55% at 52% 45%, rgba(62, 92, 106, 0.35), transparent 70%),
+    linear-gradient(135deg, #4b6575 0%, #5a7383 45%, #3d5564 100%);
+  color: var(--cream-text);
+  border-bottom: 1px solid rgba(48, 69, 82, 0.25);
+  box-shadow: inset 0 -24px 48px rgba(24, 38, 46, 0.18);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.95fr);
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(244, 239, 227, 0.85);
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(244, 239, 227, 0.32);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.65rem, 5vw, 4.15rem);
+  line-height: 1.04;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+  color: var(--cream-text);
+}
+
+.hero-title .accent {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  color: #e4f0e8;
+}
+
+.hero-lead {
+  font-size: 1.02rem;
+  color: var(--cream-muted);
+  max-width: 56ch;
+  margin-bottom: 2rem;
+  line-height: 1.72;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 2.25rem;
+}
+
+.hero-actions .btn-primary {
+  background: var(--paper-surface);
+  color: var(--slate-deep);
+  border-color: var(--paper-surface);
+}
+
+.hero-actions .btn-primary:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  max-width: 540px;
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(244, 239, 227, 0.24);
+}
+
+.metric-card {
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.metric-value {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 400;
+  color: var(--cream-text);
+  line-height: 1.15;
+}
+
+.metric-label {
+  font-size: 0.77rem;
+  color: rgba(244, 239, 227, 0.75);
+  margin-top: 0.2rem;
+  line-height: 1.4;
+}
+
+/* Prancha de Acervo em papel pergaminho contrastando com o fundo azul-ardósia */
+.hero-specimen {
+  padding: 1.65rem 1.75rem;
+  background: var(--paper-surface);
+  color: var(--ink-primary);
+  border: 1px solid rgba(48, 69, 82, 0.18);
+  box-shadow: var(--shadow-slate);
+}
+
+.specimen-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--paper-border);
+  gap: 0.75rem;
+}
+
+.specimen-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--slate-deep);
+}
+
+.specimen-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--emerald);
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.specimen-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--emerald);
+}
+
+.specimen-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.specimen-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.82rem 0.65rem;
+  border: none;
+  border-bottom: 1px solid var(--paper-border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  transition: background 0.18s ease;
+}
+
+.specimen-row:last-child {
+  border-bottom: none;
+}
+
+.specimen-row:hover {
+  background: rgba(50, 72, 87, 0.06);
+}
+
+.specimen-row-left {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+}
+
+.specimen-index {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  width: 22px;
+}
+
+.specimen-name {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--slate-deep);
+}
+
+.specimen-org {
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+.specimen-pill {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.specimen-pill.ready {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  border: 1px solid rgba(38, 89, 73, 0.25);
+}
+
+.specimen-pill.upcoming {
+  background: transparent;
+  color: var(--ink-muted);
+  border: 1px solid var(--paper-border);
+}
+
+/* Seção de Introdução sobre papel pergaminho claro */
+.intro-section {
+  padding: 3.75rem 0 1.5rem;
+}
+
+.section-header {
+  max-width: 760px;
+  margin-bottom: 2.25rem;
+}
+
+.section-kicker {
+  color: var(--emerald);
+  margin-bottom: 0.45rem;
+  display: block;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+  line-height: 1.14;
+  color: var(--slate-deep);
+  margin-bottom: 0.85rem;
+}
+
+.section-desc {
+  color: var(--ink-secondary);
+  font-size: 0.96rem;
+  line-height: 1.72;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.pillar-card {
+  padding: 1.65rem;
+  border-radius: var(--radius-md);
+  background: var(--paper-surface);
+  border: 1px solid var(--paper-border);
+  border-top: 3px solid var(--slate-mid);
+  box-shadow: var(--shadow-paper);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.pillar-card:hover {
+  border-top-color: var(--emerald);
+  transform: translateY(-2px);
+}
+
+.pillar-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  background: rgba(50, 72, 87, 0.08);
+  color: var(--slate-deep);
+  margin-bottom: 1rem;
+}
+
+.pillar-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--slate-deep);
+}
+
+.pillar-card p {
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  line-height: 1.66;
+}
+
+@media (max-width: 980px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 2.5rem 0 2.5rem;
+  }
+
+  .hero-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+}

@@ -1,0 +1,626 @@
+.atlas-page {
+  padding: 1.6rem 0 3.5rem;
+}
+
+/* Seletor de organismos como fichas numeradas de atlas */
+.organism-selector {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1.35rem;
+}
+
+.org-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  padding: 0.82rem 0.95rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--paper-border);
+  background: var(--paper-surface);
+  text-align: left;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.org-tab:hover {
+  background: #ffffff;
+  border-color: var(--paper-border-strong);
+}
+
+.org-tab.active {
+  background: var(--slate-deep);
+  border-color: var(--slate-deep);
+  color: var(--cream-text);
+  box-shadow: var(--shadow-slate);
+}
+
+.org-tab-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.org-tab-name {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--slate-deep);
+}
+
+.org-tab.active .org-tab-name {
+  color: var(--cream-text);
+}
+
+.org-tab-badge {
+  font-size: 0.62rem;
+  font-family: var(--font-mono);
+  padding: 0.12rem 0.42rem;
+  border-radius: 3px;
+  text-transform: uppercase;
+}
+
+.org-tab-badge.ready {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  border: 1px solid rgba(38, 89, 73, 0.22);
+}
+
+.org-tab.active .org-tab-badge.ready {
+  background: rgba(244, 239, 227, 0.16);
+  color: var(--cream-text);
+  border-color: rgba(244, 239, 227, 0.28);
+}
+
+.org-tab-badge.pending {
+  background: transparent;
+  color: var(--ink-muted);
+  border: 1px solid var(--paper-border);
+}
+
+.org-tab-group {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.org-tab.active .org-tab-group {
+  color: rgba(244, 239, 227, 0.78);
+}
+
+/* Workspace principal: Palco 3D azul-ardósia aquarelado + Painel lateral em pergaminho */
+.atlas-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 1.25rem;
+  align-items: stretch;
+  margin-bottom: 2rem;
+}
+
+.viewer-stage {
+  position: relative;
+  min-height: 590px;
+  height: 68vh;
+  max-height: 740px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(48, 69, 82, 0.28);
+  box-shadow: var(--shadow-slate);
+  background-color: var(--slate-stage-bottom);
+  background-image:
+    radial-gradient(ellipse 68% 60% at 50% 42%, rgba(92, 122, 138, 0.46), transparent 72%),
+    radial-gradient(ellipse 50% 45% at 15% 15%, rgba(74, 108, 120, 0.35), transparent 65%),
+    linear-gradient(160deg, var(--slate-stage-top) 0%, #2a404f 52%, var(--slate-stage-bottom) 100%);
+  color: var(--cream-text);
+}
+
+.viewer-canvas-wrap {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  cursor: grab;
+}
+
+.viewer-canvas-wrap:active {
+  cursor: grabbing;
+}
+
+.viewer-header-overlay {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+  z-index: 30;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  pointer-events: none;
+}
+
+.viewer-title-chip {
+  pointer-events: auto;
+  padding: 0.58rem 0.95rem;
+  border-radius: var(--radius-sm);
+  background: rgba(248, 244, 234, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(48, 69, 82, 0.22);
+  color: var(--slate-deep);
+}
+
+.viewer-title-chip h1 {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--slate-deep);
+}
+
+.viewer-title-chip p {
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+  margin-top: 0.14rem;
+}
+
+.viewer-presets {
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.35rem;
+}
+
+.preset-btn {
+  padding: 0.42rem 0.78rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(244, 239, 227, 0.28);
+  background: rgba(34, 53, 66, 0.76);
+  backdrop-filter: blur(8px);
+  color: rgba(244, 239, 227, 0.88);
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: all 0.18s ease;
+}
+
+.preset-btn:hover {
+  background: rgba(48, 72, 88, 0.9);
+  border-color: rgba(244, 239, 227, 0.52);
+  color: #ffffff;
+}
+
+.preset-btn.active {
+  background: var(--paper-surface);
+  color: var(--slate-deep);
+  border-color: var(--paper-surface);
+}
+
+/* Barra inferior de controles no visualizador */
+.viewer-controls-bar {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  right: 1rem;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  pointer-events: none;
+}
+
+.controls-group {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.28rem;
+  border-radius: var(--radius-sm);
+  background: rgba(248, 244, 234, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(48, 69, 82, 0.22);
+  color: var(--slate-deep);
+}
+
+.ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.42rem 0.68rem;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 0.77rem;
+  font-weight: 500;
+  transition: all 0.16s ease;
+}
+
+.ctrl-btn:hover {
+  color: var(--slate-deep);
+  background: rgba(50, 72, 87, 0.09);
+}
+
+.ctrl-btn.active {
+  color: var(--cream-text);
+  background: var(--slate-deep);
+  border-color: var(--slate-deep);
+}
+
+.light-popover {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.32rem 0.68rem;
+  border-radius: var(--radius-sm);
+  background: rgba(248, 244, 234, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(48, 69, 82, 0.22);
+  color: var(--slate-deep);
+  pointer-events: auto;
+}
+
+.light-popover select {
+  background: #ffffff;
+  color: var(--slate-deep);
+  border: 1px solid var(--paper-border-strong);
+  border-radius: 3px;
+  padding: 0.22rem 0.48rem;
+  font-size: 0.74rem;
+  outline: none;
+}
+
+.light-popover input[type='range'] {
+  width: 72px;
+  accent-color: var(--emerald);
+  cursor: pointer;
+}
+
+/* Legendas 3D em etiqueta de espécime cor pergaminho */
+.annotation-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding: 0.22rem 0.54rem;
+  border-radius: 3px;
+  border: 1px solid rgba(48, 69, 82, 0.28);
+  background: rgba(248, 244, 234, 0.94);
+  color: var(--slate-deep);
+  font-size: 0.7rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(17, 29, 36, 0.32);
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.annotation-pin:hover,
+.annotation-pin.selected {
+  transform: scale(1.05);
+  border-color: var(--emerald);
+  background: #ffffff;
+}
+
+.annotation-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Pending overlay (mantido por segurança) */
+.pending-viewer-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+}
+
+.pending-viewer-box {
+  max-width: 460px;
+  padding: 2rem;
+  border-radius: var(--radius-md);
+  background: var(--paper-surface);
+  color: var(--ink-primary);
+  border: 1px solid var(--paper-border);
+}
+
+/* Painel lateral de estruturas em papel pergaminho */
+.structure-sidebar {
+  display: flex;
+  flex-direction: column;
+  padding: 1.3rem;
+  max-height: 740px;
+  min-height: 590px;
+  height: 68vh;
+  background: var(--paper-surface);
+}
+
+.sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.8rem;
+  margin-bottom: 0.8rem;
+  border-bottom: 1px solid var(--paper-border);
+}
+
+.sidebar-head h2 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--slate-deep);
+}
+
+.sidebar-bulk-actions {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.mini-link-btn {
+  background: transparent;
+  border: 1px solid var(--paper-border-strong);
+  border-radius: 3px;
+  padding: 0.24rem 0.58rem;
+  font-size: 0.71rem;
+  color: var(--slate-deep);
+  transition: all 0.16s ease;
+}
+
+.mini-link-btn:hover {
+  background: var(--slate-deep);
+  color: var(--cream-text);
+  border-color: var(--slate-deep);
+}
+
+.structure-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+  margin-bottom: 1rem;
+  flex: 1;
+}
+
+.structure-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.48rem 0.62rem;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: rgba(234, 227, 210, 0.5);
+  transition: all 0.16s ease;
+}
+
+.structure-item:hover {
+  background: rgba(234, 227, 210, 0.9);
+}
+
+.structure-item.selected {
+  background: rgba(38, 89, 73, 0.12);
+  border-color: rgba(38, 89, 73, 0.36);
+}
+
+.structure-item.hidden-part {
+  opacity: 0.48;
+}
+
+.structure-select-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.structure-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(38, 53, 62, 0.2);
+}
+
+.visibility-btn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  transition: all 0.16s ease;
+}
+
+.visibility-btn:hover {
+  background: rgba(50, 72, 87, 0.1);
+  color: var(--slate-deep);
+}
+
+.structure-detail-box {
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  border: 1px solid var(--paper-border);
+  border-left: 3px solid var(--emerald);
+}
+
+.structure-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.structure-detail-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--slate-deep);
+}
+
+.structure-function-tag {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--emerald);
+  margin-bottom: 0.45rem;
+}
+
+.structure-detail-box p {
+  font-size: 0.83rem;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+}
+
+.structure-empty-hint {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  text-align: center;
+  padding: 0.9rem 0.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--paper-border-strong);
+}
+
+/* Ficha Biológica em estética de prancha enciclopédica */
+.bio-sheet {
+  padding: 2.15rem;
+  background: var(--paper-surface);
+}
+
+.bio-sheet-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 1.3rem;
+  margin-bottom: 1.6rem;
+  border-bottom: 1px solid var(--paper-border);
+}
+
+.bio-sheet-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--slate-deep);
+  margin-top: 0.2rem;
+}
+
+.bio-taxonomy {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-top: 0.25rem;
+}
+
+.bio-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.bio-badge {
+  padding: 0.34rem 0.75rem;
+  border-radius: 3px;
+  font-size: 0.77rem;
+  background: rgba(50, 72, 87, 0.08);
+  border: 1px solid var(--paper-border);
+  color: var(--slate-deep);
+}
+
+.bio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.bio-card {
+  padding: 1.2rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background: rgba(243, 238, 226, 0.62);
+  border: 1px solid var(--paper-border);
+}
+
+.bio-card-label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--emerald);
+  margin-bottom: 0.55rem;
+}
+
+.bio-card p {
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+}
+
+@media (max-width: 1120px) {
+  .organism-selector {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .atlas-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .viewer-stage {
+    height: 540px;
+    min-height: 460px;
+  }
+
+  .structure-sidebar {
+    height: auto;
+    min-height: auto;
+    max-height: none;
+  }
+
+  .bio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .organism-selector {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bio-sheet {
+    padding: 1.25rem;
+  }
+
+  .viewer-header-overlay {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,168 @@
+.comparison-page {
+  padding: 2.2rem 0 3.5rem;
+}
+
+.comparison-intro {
+  margin-bottom: 1.85rem;
+}
+
+.comparison-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.4rem;
+}
+
+.filter-chip {
+  padding: 0.44rem 0.9rem;
+  border-radius: 3px;
+  border: 1px solid var(--paper-border-strong);
+  background: var(--paper-surface);
+  color: var(--ink-secondary);
+  font-size: 0.83rem;
+  font-weight: 500;
+  transition: all 0.18s ease;
+}
+
+.filter-chip:hover {
+  border-color: var(--slate-deep);
+  color: var(--slate-deep);
+}
+
+.filter-chip.active {
+  background: var(--slate-deep);
+  border-color: var(--slate-deep);
+  color: var(--cream-text);
+}
+
+.comparison-table-wrap {
+  overflow-x: auto;
+  padding: 0;
+  margin-bottom: 2.5rem;
+  background: var(--paper-surface);
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 820px;
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: 1rem 1.1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--paper-border);
+  vertical-align: top;
+}
+
+.comparison-table thead th {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cream-text);
+  background: var(--slate-deep);
+}
+
+.comparison-table tbody tr {
+  transition: background 0.16s ease;
+}
+
+.comparison-table tbody tr:hover {
+  background: rgba(50, 72, 87, 0.045);
+}
+
+.comparison-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table-org-btn {
+  background: transparent;
+  border: none;
+  text-align: left;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.table-org-btn .scientific-name {
+  font-size: 1.16rem;
+  color: var(--slate-deep);
+}
+
+.table-org-btn .view-cue {
+  font-size: 0.72rem;
+  color: var(--emerald);
+}
+
+.table-org-btn:hover .scientific-name {
+  text-decoration: underline;
+}
+
+.comparison-table td {
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+}
+
+.org-level-pill {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 3px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  border: 1px solid rgba(38, 89, 73, 0.22);
+}
+
+/* Cards de síntese evolutiva */
+.progression-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.progression-card {
+  padding: 1.2rem;
+  border-radius: var(--radius-sm);
+  background: var(--paper-surface);
+  border: 1px solid var(--paper-border);
+  border-top: 3px solid var(--slate-mid);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.progression-step {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--emerald);
+}
+
+.progression-card h3 {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--slate-deep);
+}
+
+.progression-card p {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  flex: 1;
+}
+
+@media (max-width: 1024px) {
+  .progression-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .progression-grid {
+    grid-template-columns: 1fr;
+  }
+}
